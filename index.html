@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendGear - Gestión de Pedidos</title>
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-content">
+      <h1 class="logo">TrendGear</h1>
+      <p class="header-subtitle">Gestión de Datos de Pedidos</p>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <aside class="sidebar">
+      <h2 class="sidebar-title">Nuevo Pedido</h2>
+
+      <div class="alert alert-success" id="successAlert" style="display: none;"></div>
+      <div class="alert alert-error" id="errorAlert" style="display: none;"></div>
+
+      <form id="orderForm">
+        <div class="section-title">Información del Pedido</div>
+        <div class="form-group">
+          <label for="orderId">Order ID *</label>
+          <input type="number" id="orderId" placeholder="1001" required>
+        </div>
+        <div class="form-group">
+          <label for="customerId">Customer ID *</label>
+          <input type="number" id="customerId" placeholder="536" required>
+        </div>
+        <div class="form-group">
+          <label for="orderDate">Fecha del Pedido *</label>
+          <input type="date" id="orderDate" required>
+        </div>
+
+        <div class="section-title">Información del Producto</div>
+        <div class="form-group">
+          <label for="productId">Product ID *</label>
+          <input type="text" id="productId" placeholder="P-670" required>
+        </div>
+        <div class="form-group">
+          <label for="productName">Nombre del Producto *</label>
+          <input type="text" id="productName" placeholder="TabLite Go" required>
+        </div>
+        <div class="form-group">
+          <label for="productCategory">Categoría *</label>
+          <select id="productCategory" required>
+            <option value="">Seleccionar</option>
+            <option value="Tablets">Tablets</option>
+            <option value="Laptops">Laptops</option>
+            <option value="Smartphones">Smartphones</option>
+            <option value="Accesorios">Accesorios</option>
+            <option value="Wearables">Wearables</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="quantity">Cantidad *</label>
+          <input type="number" id="quantity" placeholder="1" min="1" required>
+        </div>
+
+        <div class="section-title">Información de Precio</div>
+        <div class="form-group">
+          <label for="price">Precio Unitario ($) *</label>
+          <input type="number" id="price" placeholder="1217.77" min="0" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label for="discountApplied">¿Descuento Aplicado? *</label>
+          <select id="discountApplied" required>
+            <option value="false">No</option>
+            <option value="true">Sí</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="discountAmount">Monto de Descuento ($)</label>
+          <input type="number" id="discountAmount" placeholder="121.78" min="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label for="promoCode">Código Promocional</label>
+          <input type="text" id="promoCode" placeholder="SAVE5">
+        </div>
+        <div class="form-group">
+          <label for="orderTotal">Total del Pedido ($) *</label>
+          <input type="number" id="orderTotal" placeholder="1095.99" min="0" step="0.01" required>
+        </div>
+
+        <div class="section-title">Pago y Envío</div>
+        <div class="form-group">
+          <label for="paymentMethod">Método de Pago *</label>
+          <select id="paymentMethod" required>
+            <option value="">Seleccionar</option>
+            <option value="PSE">PSE</option>
+            <option value="Tarjeta Crédito">Tarjeta de Crédito</option>
+            <option value="Tarjeta Débito">Tarjeta de Débito</option>
+            <option value="PayPal">PayPal</option>
+            <option value="Transferencia">Transferencia Bancaria</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="deviceUsed">Dispositivo Usado *</label>
+          <select id="deviceUsed" required>
+            <option value="">Seleccionar</option>
+            <option value="Mobile">Mobile</option>
+            <option value="Desktop">Desktop</option>
+            <option value="Tablet">Tablet</option>
+          </select>
+        </div>
+
+        <div class="section-title">Información del Cliente</div>
+        <div class="form-group">
+          <label for="customerAgeGroup">Grupo de Edad *</label>
+          <select id="customerAgeGroup" required>
+            <option value="">Seleccionar</option>
+            <option value="18-24">18-24</option>
+            <option value="25-34">25-34</option>
+            <option value="35-44">35-44</option>
+            <option value="45-54">45-54</option>
+            <option value="55+">55+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="customerGender">Género *</label>
+          <select id="customerGender" required>
+            <option value="">Seleccionar</option>
+            <option value="M">Masculino</option>
+            <option value="F">Femenino</option>
+            <option value="O">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="customerRegion">Región *</label>
+          <input type="text" id="customerRegion" placeholder="Medellín" required>
+        </div>
+        <div class="form-group">
+          <label for="marketingChannel">Canal de Marketing *</label>
+          <select id="marketingChannel" required>
+            <option value="">Seleccionar</option>
+            <option value="Facebook Ads">Facebook Ads</option>
+            <option value="Google Ads">Google Ads</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Email">Email</option>
+            <option value="Orgánico">Orgánico</option>
+            <option value="Referral">Referral</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="repeatCustomer">¿Cliente Recurrente? *</label>
+          <select id="repeatCustomer" required>
+            <option value="false">No</option>
+            <option value="true">Sí</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">Guardar Pedido</button>
+        <button type="button" class="btn btn-secondary" id="cancelBtn" style="display:none;">Cancelar</button>
+      </form>
+    </aside>
+
+    <main class="content">
+      <div class="content-header">
+        <h2>Gestión de Pedidos</h2>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="totalOrders">0</div>
+          <div class="stat-label">Total Pedidos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="totalRevenue">$0</div>
+          <div class="stat-label">Ingresos Totales</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="averageOrder">$0</div>
+          <div class="stat-label">Orden Promedio</div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar por producto, cliente, región...">
+      </div>
+
+      <div class="table-wrapper">
+        <table id="ordersTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Cliente</th>
+              <th>Total</th>
+              <th>Fecha</th>
+              <th>Región</th>
+              <th>Canal</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+        <div id="emptyMessage" class="empty-message">No hay pedidos registrados</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal">
+  <div class="modal-content">
+    <h3>Confirmar eliminación</h3>
+    <p>¿Está seguro de que desea eliminar este pedido?</p>
+    <div class="modal-buttons">
+      <button class="btn btn-secondary" id="cancelDeleteBtn">Cancelar</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<script src="./js/main.js" defer></script>
+</body>
+</html>
